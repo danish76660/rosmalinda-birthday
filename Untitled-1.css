@@ -1,0 +1,28 @@
+/* --- Updated CSS Styling Section (REPLACE THE OLD ONE) --- */
+body {
+    /* Smooth pink background */
+    background: linear-gradient(135deg, #fce5e8, #f8c8d0); 
+    display: flex;
+    justify-content: center;
+    /* FIX 1: Align items to the top instead of center, allowing content to flow naturally */
+    align-items: flex-start; 
+    /* FIX 2: Remove min-height: 100vh; to allow the body to grow with content */
+    /* FIX 3: Change min-height to just min-height: 100vh; OR use padding to ensure the card isn't stuck at the very top */
+    min-height: 100vh;
+    padding: 20px 0; /* Add some vertical space above and below the card */
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #4a4a4a;
+    /* FIX 4: Change to auto to allow scrolling if content overflows, but keep hidden for bubbles */
+    overflow-y: auto; /* Allows vertical scrolling */
+    overflow-x: hidden; /* Keeps horizontal overflow hidden (good for bubbles) */
+    position: relative; 
+}
+
+/* Also, change the 'card' block alignment slightly */
+.card {
+    /* ... other styles ... */
+    margin-top: 50px; /* Add space above the card to center it nicely */
+    margin-bottom: 50px; /* Add space below the card */
+    /* ... other styles ... */
+}

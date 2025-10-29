@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Rosmalinda! 💖</title>
+    
+    <style>
+        /* --- CSS Styling Section - FINAL SCROLL FIX --- */
+        
+        body {
+            /* Smooth pink background */
+            background: linear-gradient(135deg, #fce5e8, #f8c8d0); 
+            /* FIX 1: Removed display: flex to restore normal document flow */
+            /* FIX 2: Restored standard min-height and added padding for space */
+            min-height: 100vh; 
+            padding: 50px 0; 
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #4a4a4a;
+            /* FIX 3: Allow vertical scrolling */
+            overflow-y: auto; 
+            overflow-x: hidden; 
+            position: relative; 
+        }
+
+        .card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); 
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 2s ease-out; 
+            position: relative; 
+            z-index: 10; 
+            /* Centers the card horizontally and ensures it sits in the flow */
+            margin: 0 auto; 
+        }
+
+        h1 { color: #e91e63; font-size: 2.8em; margin-bottom: 5px; }
+        h2 { color: #ff9800; font-size: 1.6em; margin-top: 0; margin-bottom: 30px; }
+
+        /* --- Main Single Photo (Circle) --- */
+        .photo-container {
+            width: 180px; 
+            height: 180px;
+            border-radius: 50%; 
+            overflow: hidden;
+            margin: 0 auto 30px;
+            border: 6px solid #ffccd5; 
+            box-shadow: 0 0 15px rgba(233, 30, 99, 0.4); 
+            position: relative; 
+            z-index: 20; 
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- NEW POSITIONING for 4-Photo Grid (Kept fixed) --- */
+        .side-photo-grid {
+            position: fixed; /* FIXED for continuous positioning */
+            display: flex;
+            flex-direction: column; 
+            gap: 15px; 
+            z-index: 8; 
+        }
+
+        .left-grid {
+            left: 20px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+        }
+
+        .right-grid {
+            right: 20px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+        }
+
+        .photo-box {
+            width: 100px; 
+            height: 100px;
+            overflow: hidden;
+            border-radius: 12px; 
+            border: 4px solid #ffccd5; 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); 
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer; 
+        }
+        
+        .photo-box:hover {
+            transform: scale(1.08) rotate(2deg); 
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        p { font-size: 1.2em; line-height: 1.6; margin-bottom: 30px; color: #555; }
+        .signature { font-style: italic; font-weight: 600; margin-top: 40px; color: #888; }
+        
+        /* --- New Button Style ADDED HERE --- */
+        .surprise-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #ff9800; /* Orange color */
+            color: white;
+            text-decoration: none; /* Removes underline from link */
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 152, 0, 0.5);
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .surprise-button:hover {
+            background-color: #e68900;
+            transform: translateY(-2px);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- Bubble Styles (Fixed) --- */
+        .bubbles {
+            position: fixed; 
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 5; 
+            pointer-events: none; 
+        }
+
+        .bubbles li {
+            position: absolute;
+            list-style: none;
+            display: block;
+            background-color: rgba(255, 255, 255, 0.9); 
+            border: 1px solid #ffccd5; 
+            border-radius: 50%;
+            bottom: -200px; 
+            opacity: 1; 
+            animation: bubbleUp var(--duration) linear infinite;
+        }
+
+        @keyframes bubbleUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(-200vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Bubble customization (kept the same) */
+        .bubbles li:nth-child(1) { left: 10%; width: 25px; height: 25px; --duration: 20s; animation-delay: -5s; }
+        .bubbles li:nth-child(2) { left: 20%; width: 40px; height: 40px; --duration: 12s; animation-delay: -10s; }
+        .bubbles li:nth-child(3) { left: 30%; width: 60px; height: 60px; --duration: 25s; animation-delay: -2s; }
+        .bubbles li:nth-child(4) { left: 40%; width: 20px; height: 20px; --duration: 18s; animation-delay: -8s; }
+        .bubbles li:nth-child(5) { left: 50%; width: 70px; height: 70px; --duration: 30s; animation-delay: -15s; }
+        .bubbles li:nth-child(6) { left: 60%; width: 35px; height: 35px; --duration: 15s; animation-delay: -4s; }
+        .bubbles li:nth-child(7) { left: 70%; width: 80px; height: 80px; --duration: 27s; animation-delay: -12s; }
+        .bubbles li:nth-child(8) { left: 80%; width: 25px; height: 25px; --duration: 10s; animation-delay: -6s; }
+        .bubbles li:nth-child(9) { left: 90%; width: 55px; height: 55px; --duration: 23s; animation-delay: -1s; }
+        .bubbles li:nth-child(10) { left: 5%; width: 45px; height: 45px; --duration: 16s; animation-delay: -9s; }
+        .bubbles li:nth-child(11) { left: 15%; width: 30px; height: 30px; --duration: 14s; animation-delay: -3s; background-color: rgba(255, 255, 255, 0.85); }
+        .bubbles li:nth-child(12) { left: 85%; width: 50px; height: 50px; --duration: 22s; animation-delay: -11s; }
+        .bubbles li:nth-child(13) { left: 45%; width: 22px; height: 22px; --duration: 9s; animation-delay: -7s; background-color: rgba(255, 255, 255, 0.95); }
+        .bubbles li:nth-child(14) { left: 75%; width: 65px; height: 65px; --duration: 28s; animation-delay: -14s; }
+        .bubbles li:nth-child(15) { left: 25%; width: 35px; height: 35px; --duration: 19s; animation-delay: -16s; background-color: rgba(255, 255, 255, 0.8); }
+
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Happy Birthday! 🎈</h1>
+        <h2>My Dearest Rosmalinda Ayunix</h2>
+        
+        <div class="photo-container">
+            <img src="rosma.jpg" alt="A beautiful photo of Rosmalinda Ayunix">
+        </div>
+
+        <p>
+            Happy Birthday, Rosmalinda! Every year with you is better than the last. You inspire me, make me laugh, and show me what true happiness is. Wishing you all the wonderful things you deserve today and always. I love you more than words can say.
+        </p>
+        
+        <p>
+            Thank you for being my constant, my best friend, and the love of my life. I cherish every moment we share. I don't know if this is my **last birthday wish for you** before I'm gone or you're gone, but I am truly sorry for all my mistakes in these three months. I will fix it soon so we can enjoy the ride we are waiting for.
+        </p>
+
+        <p>
+            I truly love you, but I feel my life will be so much harder this year. I wish we could go back to when we only fought over small mistakes, sayang.
+        </p>
+        
+        <p class="signature">
+            All my love, forever yours.
+        </p>
+
+        <a href="video_surprise.html" class="surprise-button">
+            remember this sayang!
+        </a>
+    </div>
+
+    
+<div class="side-photo-grid left-grid">
+        <div class="photo-box">
+            <img src="photo1.jpg" alt="Rosmalinda Side Photo 1">
+        </div>
+        <div class="photo-box">
+            <img src="photo2.jpg" alt="Rosmalinda Side Photo 2">
+        </div>
+    </div>
+
+    
+<div class="side-photo-grid right-grid">
+        <div class="photo-box">
+            <img src="photo3.jpg" alt="Rosmalinda Side Photo 3">
+        </div>
+        <div class="photo-box">
+            <img src="photo4.jpg" alt="Rosmalinda Side Photo 4">
+        </div>
+    </div>
+
+    
+<ul class="bubbles">
+        <li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li>
+    </ul>
+</body>
+</html>
